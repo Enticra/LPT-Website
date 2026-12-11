@@ -1,0 +1,13 @@
+{
+  "name": "lpt-website",
+  "private": true,
+  "description": "LPT — Let's Party Together: static site + inquiry API on Vercel, inquiries stored in Neon",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "0.10.4",
+    "nodemailer": "6.9.16"
+  }
+}

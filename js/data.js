@@ -1,0 +1,91 @@
+window.LPT = {
+celebrations: [
+  {id:'weddings', name:'Weddings', img:'weddings', alt:'Bride and groom beneath a floral arch',
+   body:'Whether you are blending two family traditions across a weekend or hosting an intimate New England garden dinner, we weave logistics and storybook details together so you can stay present in every embrace.',
+   ticks:['Multi-day & fusion wedding flow','Ceremony, reception & vendor choreography','Family-centered timelines that leave room to breathe']},
+  {id:'cultural', name:'Cultural & Ritual Gatherings', img:'cultural', alt:'Hands with mehndi beside ritual trays at a family ceremony',
+   body:'Traditions carry generations of meaning. We listen closely to elders, families and hosts so every ritual vessel, marigold garland, seating arrangement and blessing unfolds naturally and respectfully.',
+   ticks:['South Asian & multicultural ceremonies','Custom ritual props & floral styling','Family-centered hospitality flow']},
+  {id:'birthdays', name:'Birthdays & Milestones', img:'birthday', alt:'A black and gold birthday backdrop above a candlelit table',
+   body:'First birthdays, fortieth birthdays, retirements and anniversaries deserve more than balloons in a hurry. We shape milestone parties around the guest of honor’s story, with corners for every generation.',
+   ticks:['Story-led themes & keepsake moments','Kid-friendly and elder-friendly layouts','Cake, florals & backdrop coordination']},
+  {id:'themed', name:'Themed Celebrations', img:'themed', alt:'A family opening gifts by a glowing holiday tree',
+   body:'Have a delightful whimsy tucked in your imagination? We translate a favorite book, season, film or childhood memory into tactile textures, lighting and playful details. Never cheesy, always elevated.',
+   ticks:['Bespoke concept & mood curation','Immersive spatial & prop styling','Seasonal and holiday gatherings']},
+  {id:'showers', name:'Baby Showers & Social Parties', img:'baby', alt:'Friends celebrating at a softly decorated baby shower',
+   body:'Showers, engagement parties, housewarmings and the gatherings in between. Relaxed, pretty and easy to host, so the people you love can simply enjoy each other.',
+   ticks:['Soft, personal décor schemes','Games, favors & photo corners','Easy hosting plans for home venues']},
+  {id:'corporate', name:'Corporate Gatherings', img:'corporate', alt:'An audience watching a presentation in a conference hall',
+   body:'Team celebrations, client evenings, launches and cultural festivals at work. We bring the same warmth to professional gatherings, with the polish and punctuality a company calendar demands.',
+   ticks:['Holiday parties & cultural festivals','Launches, galas & client evenings','Branded touches without the stiffness']}
+],
+services: [
+  {id:'planning', name:'Event Planning', tag:'The calm compass behind the curtain.', img:'planning', sticker:'seal-gold',
+   body:'Great celebrations feel effortless to the people in the room because someone thoughtful has quietly tended to every moving piece beforehand. We guide your celebration from early daydream to the final candle blown out.',
+   incl:['Vision & priorities session','Budget roadmap','Venue & vendor sourcing','Timeline and run-of-show','Ritual & family flow planning','Day-of coordination']},
+  {id:'decor', name:'Décor & Design', tag:'The textures, colors and little details that set the mood.', img:'decor', sticker:'bouquet',
+   body:'We believe good design tells a story without shouting. From warm candlelight and layered textiles to vibrant ceremonial florals and hand-lettered moments, we craft spaces that feel like stepping inside your favorite memory.',
+   incl:['Concept & moodboard','Color and texture palette','Floral direction','Mandaps, arches & backdrops','Tablescapes & lighting','Signage and paper goods']},
+  {id:'rentals', name:'Event Rentals', tag:'Character-filled pieces ready to dress your gathering.', img:'rentals', sticker:'urn',
+   body:'Sometimes a celebration just needs the right vessels, arches, candleholders, textiles or ceremonial accents to bring the room together. Our curated collection is selected for warmth, versatility and storybook charm.',
+   incl:['Arches & ceremony structures','Candleholders & vessels','Linens and textiles','Ritual & ceremonial accents','Lounge and accent pieces','Delivery & setup options']}
+],
+process: [
+  {n:'01', h:'Daydream', p:'A relaxed discovery chat about your people, traditions, priorities and the feeling you want in the room.', w:'Week 1'},
+  {n:'02', h:'Design', p:'Concept, palette and moodboard, plus a budget roadmap that shows where your money does the most good.', w:'Weeks 2–4'},
+  {n:'03', h:'Details', p:'Vendors confirmed, rentals reserved, family flow and timelines written down so everyone knows their moment.', w:'Through the final month'},
+  {n:'04', h:'The day', p:'We arrive early, set every piece and quietly run the show, so you can stay close to your guests.', w:'Celebration day'}
+],
+faq: [
+  ['How far ahead should we reach out?','For weddings and large cultural celebrations, six to twelve months gives the most venue and vendor choice. Smaller parties can come together in a few weeks. If your date is close, ask anyway; we will tell you honestly what is possible.'],
+  ['Do you only work on multicultural events?','Not at all. Multicultural celebrations are a special love, but we plan birthdays, showers, themed parties and corporate gatherings of every kind.'],
+  ['Can we book décor or rentals without full planning?','Yes. Each service can be booked on its own, and many hosts start with décor or rentals and add coordination later.'],
+  ['Where do you work?','We serve celebrations across New England, USA. For destinations further afield, mention it in your inquiry and we will talk it through.'],
+  ['How is pricing set?','Every celebration is quoted individually after the discovery chat, based on guest count, scope and the services you choose. Sharing a budget range in the inquiry helps us shape realistic options.']
+],
+work: [
+  {id:'w1', cat:'cultural', label:'Cultural & Ritual', title:'Sunlit Marigolds & Brass Courtyard Gathering', img:'planning',
+   short:'Strung marigolds, heirloom brass vessels, block-printed cushions and warm family storytelling.',
+   story:['Imagine a courtyard at golden hour: marigold strands overhead, brass lamps along the paths, and low seating where elders can watch every ritual comfortably.','The concept centers family storytelling. Each table carries a small card about a tradition being honored that day, so guests from both sides understand the meaning behind what they see.','Palette: saffron, ivory, aged brass and deep green, with jasmine and rose for fragrance.']},
+  {id:'w2', cat:'weddings', label:'Weddings', title:'A Two-Chapter Orchard & Linen Wedding', img:'decor',
+   short:'One open-air tent with wild meadow florals, tapered candles and thoughtful ritual transitions.',
+   story:['Two ceremonies, one afternoon. The first chapter unfolds beneath a draped mandap in an orchard; the second moves into a linen-softened tent for vows and dinner.','Transitions are designed as moments, not gaps: a lantern-lit walk, a tea station, a short music set while the space turns over.','Palette: ivory linen, sage, soft peach and candlelight gold.']},
+  {id:'w3', cat:'milestones', label:'Milestones', title:'The “First Chapter” Storybook Birthday', img:'rentals',
+   short:'Pressed-flower keepsakes, a slightly-too-large berry cake and cozy picnic corners for grandparents and toddlers alike.',
+   story:['A first birthday imagined as the opening page of a storybook, set under an open-air tent with hanging greenery.','Picnic corners at two heights let grandparents sit comfortably while toddlers roam. A pressed-flower station lets every guest leave a page for the baby’s keepsake book.','Palette: cream, berry, meadow green and honey.']},
+  {id:'w4', cat:'weddings', label:'Weddings', title:'Candlelit Ivory Hall Reception', img:'hall',
+   short:'Long banquet tables, tapered candles in clusters and towering white blooms down the aisle.',
+   story:['A formal hall softened with clusters of tapers and cascading white florals, so the room glows rather than glares.','Long tables bring both families shoulder to shoulder, with a story screen at the head of the room for the couple’s welcome film.','Palette: ivory, warm white, champagne and greenery.']},
+  {id:'w5', cat:'themed', label:'Themed', title:'Winter Fireside Holiday Gathering', img:'themed',
+   short:'A red-and-evergreen living room scene, gift corners and soft lights for a family holiday party.',
+   story:['A seasonal gathering that feels like visiting a beloved relative’s home: a dressed tree, velvet seating and a gift-wrapping corner.','Guests are greeted with warm cider and a photo nook styled like a vintage fireside.','Palette: cranberry, evergreen, gold and cream.']},
+  {id:'w6', cat:'social', label:'Social', title:'Gold & Ink Milestone Soirée', img:'birthday',
+   short:'A black-and-gold backdrop, feather centerpieces and candlelit tables for an evening birthday.',
+   story:['An evening milestone with a little glamour: a hand-lettered backdrop, sculptural feather centerpieces and low candlelight.','A short program of toasts is woven into dinner so the night keeps its rhythm.','Palette: ink black, gold, smoke and ivory.']}
+],
+workCats: [['all','All'],['weddings','Weddings'],['cultural','Cultural & Ritual'],['milestones','Milestones'],['themed','Themed'],['social','Social']],
+articles: [
+  {id:'weave', cat:'Cultural', title:'How to Weave Two Traditions Together Without Losing Either Story', img:'hands-blur', mins:5,
+   short:'Blending cultural rituals isn’t about splitting the room down the middle…',
+   body:['Blending cultural rituals isn’t about splitting the room down the middle. It is about creating breathing room, context and warmth so every guest feels invited in.','Start with conversations, not décor. Ask both families which moments are non-negotiable, which are lovely but flexible, and which can become a gentle nod rather than a full ceremony.','Give rituals their own time. Rushing a ceremony to fit a schedule is the quickest way to make it feel like a performance. Build the timeline around the rituals, then fit the rest in.','Offer context. A short line in the program or a host who explains what is happening helps guests from the other tradition feel included rather than lost.','Let design bridge, not compete. Choose one shared palette and a few textures that echo both traditions instead of two separate themes fighting for attention.']},
+  {id:'begin', cat:'Planning', title:'Where to Begin When All You Have Is a Feeling (and a Guest List)', img:'ring-hands', mins:4,
+   short:'You do not need a fifty-slide moodboard before calling a planner…',
+   body:['You do not need a fifty-slide moodboard before calling a planner. A feeling and a rough guest list are more than enough to start.','Write three words for how you want guests to feel. Cozy, joyful and unhurried leads to very different choices than grand, glamorous and lively.','Sketch your guest list in tiers: the people you cannot imagine it without, the people you would love there, and the people you would invite if space allowed. That one list shapes venue, budget and date.','Pick a season before a date. Seasons narrow venues and palettes without locking you in too early.','Then bring it to us. A discovery chat turns those three words and that list into a plan.']},
+  {id:'table', cat:'Décor & Design', title:'The Art of the Un-Fussy Tablescape That Still Feels Magical', img:'hall', mins:4,
+   short:'Why low florals, varied candlelight and tactile napkins do more for atmosphere…',
+   body:['Low floral arrangements, varied candlelight heights and tactile napkins do more for atmosphere than towering centerpieces ever could.','Keep sightlines clear. Guests should be able to see and talk to the person opposite without leaning around a vase.','Layer light at three heights: votives on the table, tapers just above eye level and soft ambient light overhead.','Mix one or two textures per table: linen with a handmade ceramic, velvet ribbon with glass. Texture reads as care.','Leave room for food and elbows. A beautiful table that cannot hold dinner has missed the point.']},
+  {id:'budget', cat:'Planning', title:'A Gentle Guide to Building a Celebration Budget', img:'planning', mins:6,
+   short:'Decide what matters most first, then let the numbers follow…',
+   body:['Decide what matters most first, then let the numbers follow. A budget is simply a list of priorities with prices attached.','Choose your top three. Food, photography and atmosphere? Rituals, music and family comfort? Spend generously there and simply elsewhere.','Hold back a cushion of around ten percent for the things nobody remembers to budget for: overtime, extra rentals, a last-minute guest.','Ask what is included. Delivery, setup, teardown and service fees can change a quote considerably.','Revisit the plan monthly. Small adjustments early save hard choices later.']},
+  {id:'rentals', cat:'Rentals', title:'Renting vs Buying: What to Keep, What to Borrow', img:'rentals', mins:3,
+   short:'Rentals save money and storage, but a few keepsakes are worth owning…',
+   body:['Rentals save money, storage and the post-party question of what to do with forty candleholders.','Rent the large and the many: arches, chairs, linens, vessels and lighting are almost always better borrowed.','Buy the meaningful and the small: a family ritual item, a cake knife you will use again, a guest book that becomes an heirloom.','Book popular pieces early. Arches and ceremonial accents for peak season dates go quickly.','Ask for a walkthrough. Seeing textures in person avoids surprises on the day.']},
+  {id:'elders', cat:'Cultural', title:'Hosting with Elders in Mind', img:'cultural', mins:4,
+   short:'Comfortable seating, quieter corners and timing that respects energy levels…',
+   body:['Celebrations often center on grandparents and elders. A few thoughtful choices keep them comfortable and included.','Seat elders where they can see the main moments without standing, away from speakers and drafty doorways.','Plan rituals that involve elders earlier in the day, when energy is highest.','Offer a quiet corner with good chairs, water and a view of the room.','Assign a family member or host to check in with them through the event. It means the world.']}
+],
+dialogs: {
+  privacy: {title:'Privacy & inquiry disclosure', html:'<p>When you send an inquiry, we use the details you share (name, contact details and celebration notes) only to reply to you and plan your celebration.</p><p>We do not sell or rent your information. We only share details with vendors when you ask us to, as part of planning your event.</p><p>You can ask us to update or delete your inquiry at any time by emailing hello@letspartytogether.com.</p><p>Inquiries are stored securely and delivered by email to the studio inbox, and you receive a confirmation email. An unsent draft of the form is kept only in your own browser.</p>'},
+  imagery: {title:'Content & imagery note', html:'<p>Photography on this site is used to illustrate the kinds of celebrations LPT designs. Portfolio entries are illustrative design concepts while the studio’s confirmed client gallery is curated.</p><p>Client stories and testimonials will be published only with the host’s explicit permission.</p><p>Illustrated stickers and decorative elements are part of the LPT site design.</p>'}
+}
+};
