@@ -449,13 +449,27 @@ function showSuccess(d, delivered) {
   const rows = [['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Occasion', typeName], ['Date', d.date ? d.date + (d.tentative ? ' (tentative)' : '') : (d.tentative ? 'Still exploring' : '')], ['Location', d.location], ['Guests', d.guests], ['Budget', d.budget], ['Services', (d.services || []).join(', ')]].filter(r => r[1]);
   const text = rows.map(r => r[0] + ': ' + r[1]).join('\n') + '\n\n' + d.message;
   const card = $('[data-formcard]');
-  card.innerHTML = `<div class="success">
+  card.querySelector('.success')?.remove();
+  form.hidden = true;
+  card.insertAdjacentHTML('beforeend', `<div class="success">
     <img src="img/seal-heart.webp" alt="" width="110" height="110">
     <h2>${delivered ? 'Thank you, ' + esc(d.name.split(' ')[0]) + '. Your story is on its way.' : 'Thank you, ' + esc(d.name.split(' ')[0]) + '. Your inquiry is ready.'}</h2>
     <p>${delivered ? 'Maddie reads every inquiry personally and will reach out to schedule a relaxed discovery chat.' : 'This preview isn’t connected to the studio inbox yet, so nothing has been sent. Copy your details below and email them to hello@letspartytogether.com.'}</p>
     <dl class="summary">${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
-    <div class="btns">${delivered ? '' : '<button type="button" class="btn btn-green" data-copy>Copy my inquiry</button>'}<a class="btn btn-line" href="#home">Back to home</a></div>
-    <p class="saved" aria-live="polite" data-copied></p></div>`;
+    <div class="btns">${delivered ? '' : '<button type="button" class="btn btn-green" data-copy>Copy my inquiry</button>'}<button type="button" class="btn btn-green" data-again>Send another inquiry</button><a class="btn btn-line" href="#home">Back to home</a></div>
+    <p class="saved" aria-live="polite" data-copied></p></div>`);
+  card.querySelector('[data-again]').addEventListener('click', () => {
+    card.querySelector('.success').remove();
+    form.reset();
+    $$('.f.err', form).forEach(f => f.classList.remove('err'));
+    $$('[aria-invalid]', form).forEach(f => f.removeAttribute('aria-invalid'));
+    $$('.msg', form).forEach(m => m.textContent = '');
+    saved.textContent = '';
+    form.hidden = false;
+    scrollTo(card);
+    form.querySelector('#f-name').focus({ preventScroll: true });
+    if (G) gsap.from(form, { autoAlpha: 0, y: 20, duration: 0.5, ease: 'power3.out' });
+  });
   const cp = card.querySelector('[data-copy]');
   if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); card.querySelector('[data-copied]').textContent = 'Copied. Paste it into an email to the studio.'; } catch { card.querySelector('[data-copied]').textContent = 'Copy was blocked here; please select the details above instead.'; } });
   scrollTo(card);
