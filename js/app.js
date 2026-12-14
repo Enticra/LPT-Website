@@ -19,25 +19,38 @@ if (HAS_G) { gsap.registerPlugin(ScrollTrigger); if (window.SplitText) gsap.regi
 
 /* ---------------- render ---------------- */
 const img = (n, alt, w = 1400, h = 933, lazy = true) => `<img src="img/${n}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}>`;
+const CHECK = '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 10.2l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const STICKERS = ['bow', 'seal-gold', 'pin-pearl', 'tulips', 'seal-heart', 'bouquet'];
 
 $('.cards6').innerHTML = D.celebrations.map(c => `
   <a class="ccard" href="#celebrations" data-goto="plate-${c.id}"><div class="ph">${img(c.img, c.alt)}</div><h3>${esc(c.name)}</h3></a>`).join('');
 
-$('.work-cards').innerHTML = D.work.slice(0, 3).map(w => `
-  <a class="wcard" href="#our-work" data-story="${w.id}"><div class="ph">${img(w.img, '')}</div><h3>${esc(w.title)}</h3><span class="go" aria-hidden="true"><svg><use href="#i-chev"/></svg></span></a>`).join('');
+const wcard = (w, full) => `
+  <${full ? 'button type="button"' : `a href="#our-work"`} class="wcard${full ? ' wfull' : ''}" data-story="${w.id}" data-cat="${w.cat}">
+    <div class="ph">${img(w.img, '')}${full ? `<span class="lbl">${esc(w.label)}</span>` : ''}</div>
+    <h3>${esc(w.title)}</h3>
+    ${full ? `<div class="wbody"><p class="slot">Illustrative concept slot • Replace with LPT project</p><p>${esc(w.short)}</p><span class="rd">Inspect design story</span></div>` : ''}
+    <span class="go" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
+  </${full ? 'button' : 'a'}>`;
+$('.work-cards').innerHTML = D.work.slice(0, 3).map(w => wcard(w, false)).join('');
 
-const rcard = (a, withCat) => `
+const rcard = (a, page) => `
   <button type="button" class="rcard" data-article="${a.id}" data-cat="${esc(a.cat)}">
-    <div class="ph">${img(a.img, '')}</div>
-    ${withCat ? `<p class="cat">${esc(a.cat)}</p>` : ''}
+    <div class="ph">${img(page ? a.img : a.rail, '')}</div>
+    ${page ? `<p class="cat"><span>${esc(a.cat)}</span><span>${a.mins} min read</span></p>` : ''}
     <h3>${esc(a.title)}</h3><p>${esc(a.short)}</p>
-    <div class="meta"><b aria-hidden="true">&rdquo;</b><span>${a.mins} min read</span></div>
+    <div class="meta">${page ? '<span class="open">Open article →</span>' : `<b aria-hidden="true">&rdquo;</b><span>${a.mins} Min</span>`}</div>
   </button>`;
 $('[data-rail]').innerHTML = D.articles.map(a => rcard(a, false)).join('');
 
 $('[data-plates]').innerHTML = D.celebrations.map((c, i) => `
   <article class="plate" id="plate-${c.id}">
-    <div class="plate-pic"><span class="num">Plate ${String(i + 1).padStart(2, '0')}</span><div class="ph" data-clip>${img(c.img, c.alt)}</div></div>
+    <div class="plate-pic">
+      <img class="sticker pst" data-float src="img/${STICKERS[i % STICKERS.length]}.webp" alt="" width="110" height="110" loading="lazy">
+      <span class="num">Plate ${String(i + 1).padStart(2, '0')}</span>
+      <div class="ph" data-clip>${img(c.img, c.alt)}</div>
+      <p class="cap">Editorial inspiration • ${esc(c.name)}</p>
+    </div>
     <div>
       <h2 data-split>${esc(c.name)}</h2>
       <p data-reveal>${esc(c.body)}</p>
@@ -46,33 +59,43 @@ $('[data-plates]').innerHTML = D.celebrations.map((c, i) => `
     </div>
   </article>`).join('');
 
+$('[data-approach]').innerHTML = D.approach.map(([n, h, p]) => `<div class="acard"><span class="anum">${n}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
 $('[data-svcs]').innerHTML = D.services.map(s => `
   <article class="svc" id="svc-${s.id}">
-    <div class="svc-pic"><img class="sticker" data-float src="img/${s.sticker}.webp" alt="" width="120" height="120" loading="lazy"><div class="ph" data-clip>${img(s.img, '')}</div></div>
+    <div class="svc-pic"><img class="sticker" data-float src="img/${s.sticker}.webp" alt="" width="120" height="120" loading="lazy"><div class="ph" data-clip>${img(s.img, '')}</div><p class="cap">Editorial inspiration • ${esc(s.cap)}</p></div>
     <div>
-      <h2 data-split>${esc(s.name)}</h2>
-      <p class="tag" data-reveal>${esc(s.tag)}</p>
+      <p class="tag" data-reveal>${s.n} — ${esc(s.name)}</p>
+      <h2 data-split>${esc(s.h)}</h2>
       <p data-reveal>${esc(s.body)}</p>
-      <ul class="incl" data-batch>${s.incl.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <a class="btn btn-green" href="#lets-talk" data-service="${esc(s.name)}" data-reveal>Ask about ${esc(s.name)} ${ARROW}</a>
+      <ul class="incl" data-batch>${s.incl.map(t => `<li>${CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>
+      ${s.note ? `<p class="svc-note" data-reveal><b>Note:</b> ${esc(s.note)}</p>` : ''}
+      <a class="btn btn-green magnetic" href="#lets-talk" data-service="${esc(s.name)}" data-reveal>${esc(s.cta)} ${ARROW}</a>
     </div>
   </article>`).join('');
 
 $('[data-track]').innerHTML = D.process.map(p => `
-  <div class="step"><div class="n">${p.n}</div><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p><span class="when">${esc(p.w)}</span></div>`).join('');
+  <div class="step"><div class="n">${p.n}</div><h3>${esc(p.h)}</h3><p>${esc(p.p)}</p></div>`).join('');
 
-$('[data-faq]').innerHTML = D.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+$('[data-faq]').innerHTML = D.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 $('[data-chips]').innerHTML = D.workCats.map(([k, l], i) => `<button type="button" class="chip" data-wf="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('');
-$('[data-gallery]').innerHTML = D.work.map(w => `
-  <button type="button" class="gcard" data-story="${w.id}" data-cat="${w.cat}">
-    <div class="ph">${img(w.img, '')}<span class="lbl">${esc(w.label)}</span></div>
-    <h3>${esc(w.title)}</h3><p>${esc(w.short)}</p><span class="rd">READ CELEBRATION STORY →</span>
-  </button>`).join('');
+$('[data-gallery]').innerHTML = D.work.map(w => wcard(w, true)).join('');
 
-const ncats = ['All', ...new Set(D.articles.map(a => a.cat))];
-$('[data-nchips]').innerHTML = ncats.map((c, i) => `<button type="button" class="chip" data-nf="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
-$('[data-articles]').innerHTML = D.articles.map(a => rcard(a, true)).join('') + '<p class="empty" hidden data-empty>No guides match that search yet. Try another word, or <a href="#lets-talk">ask us directly</a>.</p>';
+$('[data-philosophy]').innerHTML = D.philosophy.map(([h, p, s]) => `<div class="pcard"><img src="img/${s}.webp" alt="" width="70" height="70" loading="lazy"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+$('[data-fieldnotes]').innerHTML = D.fieldNotes.map(([k, q]) => `<figure class="qcard"><small>${esc(k)}</small><blockquote>“${esc(q)}”</blockquote></figure>`).join('');
+
+const fa = D.articles[0];
+$('[data-featured]').innerHTML = `
+  <div class="feat-pic" data-clip>${img(fa.img, '')}</div>
+  <div class="feat-copy">
+    <p class="tag tag-dark">Featured guide • ${esc(fa.cat)}</p>
+    <h2 data-split>${esc(fa.title)}</h2>
+    <p data-reveal>${esc(fa.short)}</p>
+    <div class="feat-foot" data-reveal><span>${fa.mins} min read</span><button type="button" class="btn btn-pink magnetic" data-article="${fa.id}">Read the full guide ${ARROW}</button></div>
+  </div>`;
+$('[data-nchips]').innerHTML = D.nookCats.map((c, i) => `<button type="button" class="chip" data-nf="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+$('[data-articles]').innerHTML = D.articles.map(a => rcard(a, true)).join('') + '<p class="empty" hidden data-empty>No guides in this topic yet. <a href="#lets-talk">Ask us directly</a>.</p>';
 
 $('#f-type').insertAdjacentHTML('beforeend', D.celebrations.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') + '<option value="other">Something else entirely</option>');
 
@@ -243,8 +266,16 @@ function mountPage(name) {
   document.title = page.dataset.title;
   $$('.nav a, .drawer a').forEach(a => { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   scrollTo(null, true);
+  const cta = $('[data-cta]');
+  cta.hidden = page.hasAttribute('data-no-cta');
+  $('[data-cta-title]').textContent = page.dataset.ctaH || 'So, what are we celebrating?';
+  $('[data-cta-text]').textContent = page.dataset.ctaP || 'Tell us the grand plan, the little idea or the dream you\u2019ve been keeping tucked away.';
   const run = () => {
     reveals(page);
+    if (G) $$('[data-hero-clip]', page).forEach(el => {
+      gsap.fromTo(el, { clipPath: 'inset(0% 0% 0% 100% round 44px 0px 0px 0px)' }, { clipPath: 'inset(0% 0% 0% 0% round 44px 0px 0px 0px)', duration: 1.4, ease: 'expo.inOut', delay: firstLoad ? 1.3 : 0.3, clearProps: 'clipPath' });
+      gsap.fromTo(el.querySelector('img'), { scale: 1.25 }, { scale: 1, duration: 2, ease: 'expo.out', delay: firstLoad ? 1.4 : 0.4 });
+    });
     splitReveal(page, false);
     if (name === 'home') homeMotion(page, firstLoad);
     if (name === 'services') servicesMotion(page);
@@ -286,6 +317,7 @@ document.addEventListener('click', e => {
   if (a.dataset.service) prefill({ service: a.dataset.service });
   if (a.dataset.story) { e.preventDefault(); openStory(a.dataset.story); return; }
   if (a.dataset.article) { openArticle(a.dataset.article); return; }
+  if (a.matches('[data-checklist]')) { openChecklist(); return; }
   if (a.dataset.open) { openDialog(D.dialogs[a.dataset.open].title, D.dialogs[a.dataset.open].html); return; }
   const href = a.getAttribute('href');
   if (href && href.startsWith('#') && href.slice(1) === location.hash.slice(1)) { e.preventDefault(); route(); }
@@ -314,12 +346,38 @@ dlg.addEventListener('close', () => lenis?.start());
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 function openStory(id) {
   const w = D.work.find(x => x.id === id); if (!w) return;
-  openDialog(w.title, `<p class="cat">${esc(w.label)} · Illustrative concept</p><div class="ph">${img(w.img, '', 1400, 933, false)}</div>${w.story.map(p => `<p>${esc(p)}</p>`).join('')}<a class="btn btn-green" href="#lets-talk" data-close>Plan something like this ${ARROW}</a>`);
+  openDialog(w.title, `<p class="cat">${esc(w.label)} • Celebration story</p><div class="ph">${img(w.img, '', 1400, 933, false)}</div><p class="ph-note">Illustrative concept slot • Replace with LPT project</p>
+    <p class="loc">New England (illustrative setting)</p><p>${esc(w.story)}</p>
+    <div class="insp"><h3>Design Inspiration</h3><p>${esc(w.insp)}</p></div>
+    <h3>Thoughtful Details</h3><ul class="ticks">${w.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+    <div class="dlg-foot"><button type="button" class="btn btn-line" data-close>\u2190 Back to portfolio</button><a class="btn btn-pink" href="#lets-talk" data-prefill="${w.cat === 'social' ? 'showers' : w.cat === 'milestones' ? 'birthdays' : w.cat}">Dream up something similar ${ARROW}</a></div>`);
 }
 function openArticle(id) {
   const a = D.articles.find(x => x.id === id); if (!a) return;
-  openDialog(a.title, `<p class="cat">${esc(a.cat)} · ${a.mins} min read</p><div class="ph">${img(a.img, '', 1400, 933, false)}</div>${a.body.map(p => `<p>${esc(p)}</p>`).join('')}<a class="btn btn-green" href="#lets-talk" data-close>Ask us a question ${ARROW}</a>`);
+  openDialog(a.title, `<p class="cat">Resource Nook • ${esc(a.cat)}</p><p class="loc">${esc(a.kicker)} • ${a.mins} min read</p><p class="deck">${esc(a.short)}</p>
+    <div class="ph">${img(a.img, '', 1400, 933, false)}</div><p class="ph-note">Editorial inspiration • ${esc(a.cap)}</p>
+    ${a.sections.map(([h, p]) => `<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}
+    <div class="dlg-foot"><button type="button" class="btn btn-line" data-close>\u2190 Back to Resource Nook</button><a class="btn btn-pink" href="#lets-talk">Ask Maddie a planning question ${ARROW}</a></div>`);
 }
+function openChecklist() {
+  let done = {}; try { done = JSON.parse(localStorage.getItem('lpt-checklist-v1') || '{}'); } catch { }
+  openDialog('Celebration Kickoff Checklist', `<p class="cat">LPT keepsake guide</p><p>Tick off your early steps right here, or copy the checklist into your planning notebook.</p>
+    ${D.checklist.map(([h, items], ci) => `<h3>${esc(h)}</h3><div class="cl">${items.map((t, i) => `<label class="cl-item"><input type="checkbox" data-ck="${ci}-${i}"${done[ci + '-' + i] ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`).join('')}
+    <div class="dlg-foot"><button type="button" class="btn btn-pink" data-copy-cl>Copy checklist</button><button type="button" class="btn btn-line" data-print>Print page</button><span class="saved" data-cl-msg aria-live="polite"></span></div>`);
+}
+dlgBody.addEventListener('change', e => {
+  const c = e.target.closest('[data-ck]'); if (!c) return;
+  const m = {}; $$('[data-ck]', dlgBody).forEach(x => { if (x.checked) m[x.dataset.ck] = 1; });
+  try { localStorage.setItem('lpt-checklist-v1', JSON.stringify(m)); } catch { }
+});
+dlgBody.addEventListener('click', async e => {
+  if (e.target.closest('[data-copy-cl]')) {
+    const txt = 'LPT — Celebration Kickoff Checklist\n\n' + D.checklist.map(([h, items], ci) => h + '\n' + items.map((t, i) => `[${$(`[data-ck="${ci}-${i}"]`, dlgBody)?.checked ? 'x' : ' '}] ${t}`).join('\n')).join('\n\n');
+    const msg = $('[data-cl-msg]', dlgBody);
+    try { await navigator.clipboard.writeText(txt); msg.textContent = 'Copied to your clipboard.'; } catch { msg.textContent = 'Copy was blocked here; select the list instead.'; }
+  }
+  if (e.target.closest('[data-print]')) { try { window.print(); } catch { } }
+});
 dlgBody.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) dlg.close(); });
 
 /* ---------------- resource rail ---------------- */
@@ -341,22 +399,20 @@ $('[data-chips]').addEventListener('click', e => {
   const b = e.target.closest('[data-wf]'); if (!b) return;
   $$('[data-wf]').forEach(x => x.setAttribute('aria-pressed', x === b));
   const vis = [];
-  $$('.gcard').forEach(c => { const show = b.dataset.wf === 'all' || c.dataset.cat === b.dataset.wf; c.hidden = !show; if (show) vis.push(c); });
+  $$('[data-gallery] .wcard').forEach(c => { const show = b.dataset.wf === 'all' || c.dataset.cat === b.dataset.wf; c.hidden = !show; if (show) vis.push(c); });
   animateIn(vis); if (HAS_G) ScrollTrigger.refresh();
 });
 let nCat = 'All';
 const nFilter = () => {
-  const q = $('[data-nsearch]').value.trim().toLowerCase(), vis = [];
+  const vis = [];
   $$('[data-articles] .rcard').forEach(c => {
-    const a = D.articles.find(x => x.id === c.dataset.article);
-    const show = (nCat === 'All' || a.cat === nCat) && (!q || (a.title + ' ' + a.short + ' ' + a.body.join(' ')).toLowerCase().includes(q));
+    const show = nCat === 'All' || c.dataset.cat === nCat;
     c.hidden = !show; if (show) vis.push(c);
   });
   $('[data-empty]').hidden = vis.length > 0;
   animateIn(vis); if (HAS_G) ScrollTrigger.refresh();
 };
 $('[data-nchips]').addEventListener('click', e => { const b = e.target.closest('[data-nf]'); if (!b) return; nCat = b.dataset.nf; $$('[data-nf]').forEach(x => x.setAttribute('aria-pressed', x === b)); nFilter(); });
-$('[data-nsearch]').addEventListener('input', nFilter);
 
 /* ---------------- inquiry form ---------------- */
 const form = $('[data-form]'), saved = $('[data-saved]');
@@ -425,7 +481,7 @@ form.addEventListener('submit', async e => {
       body = await r.json().catch(() => ({}));
       delivered = r.ok && body.ok;
     } catch { delivered = false; }
-    btn.disabled = false; btn.firstChild.textContent = 'Send my inquiry ';
+    btn.disabled = false; btn.firstChild.textContent = 'Send your celebration note ';
     if (!delivered) {
       if (body.errors) {
         let first = null;
