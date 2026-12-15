@@ -1,6 +1,6 @@
 // LPT site content. Copy mirrors the approved Google Sites content.
 // IMAGES: every `img` value is a file name in /img (without .webp). Swap in confirmed LPT photos later
-// by adding the new file to /img and changing the name here — no other code changes needed.
+// by adding the new file to /img and changing the name here. No other code changes needed.
 window.LPT = {
 celebrations: [
   {id:'weddings', name:'Weddings', img:'weddings', alt:'Bride and groom beneath a floral arch',
@@ -10,10 +10,10 @@ celebrations: [
    body:'Traditions carry generations of meaning. We listen closely to elders, families and hosts so every ritual vessel, marigold garland, seating arrangement and blessing unfolds naturally and respectfully.',
    ticks:['South Asian & multicultural ceremonies','Custom ritual props & floral styling','Family-centered hospitality flow']},
   {id:'birthdays', name:'Birthdays & Milestones', img:'birthday', alt:'A black and gold birthday backdrop above a candlelit table',
-   body:'Growing older—or marking a decade well lived—deserves more than a generic banner. We design milestone parties bursting with personal nostalgia, favorite flavors and joyful surprises.',
+   body:'Growing older, or marking a decade well lived, deserves more than a generic banner. We design milestone parties bursting with personal nostalgia, favorite flavors and joyful surprises.',
    ticks:['First birthdays & milestone decades','Memory tables & bespoke signage','Playful tablescapes for all ages']},
   {id:'themed', name:'Themed Celebrations', img:'themed', alt:'A family opening gifts by a glowing holiday tree',
-   body:'Have a delightful whimsy tucked in your imagination? We translate a favorite book, season, film or childhood memory into tactile textures, lighting and playful details—never cheesy, always elevated.',
+   body:'Have a delightful whimsy tucked in your imagination? We translate a favorite book, season, film or childhood memory into tactile textures, lighting and playful details. Never cheesy, always elevated.',
    ticks:['Bespoke concept & mood curation','Immersive spatial & prop styling','Cohesive color and tactile storytelling']},
   {id:'showers', name:'Baby Showers & Social Parties', img:'baby', alt:'Friends celebrating at a softly decorated baby shower',
    body:'Some of life’s sweetest moments happen around a sunlit afternoon table. We handle the styling, rentals and flow so hosts can actually sit down, pour tea and enjoy their guests.',
@@ -24,7 +24,7 @@ celebrations: [
 ],
 approach: [
   ['01','Listen Before Sketching','We begin with your stories, family dynamics and priorities before proposing a single linen swatch or timeline.'],
-  ['02','Design with Warmth','Every visual choice—from floral vessels to welcome notes—serves comfort, conversation and emotional resonance.'],
+  ['02','Design with Warmth','Every visual choice, from floral vessels to welcome notes, serves comfort, conversation and emotional resonance.'],
   ['03','Orchestrate with Calm','Behind the curtain, we manage logistics with quiet precision so hosts and guests stay completely in the moment.']
 ],
 services: [
@@ -49,10 +49,10 @@ process: [
   {n:'04', h:'Bring the celebration to life', p:'We set the scene and steady the ship so you can laugh, dance and soak up every single minute.'}
 ],
 faq: [
-  ['Where in New England does LPT serve?','LPT — Let’s Party Together is based in New England and works with celebrations across the region. Share your venue or town in your inquiry so we can confirm travel details and availability for your date.'],
+  ['Where in New England does LPT serve?','LPT (Let’s Party Together) is based in New England and works with celebrations across the region. Share your venue or town in your inquiry so we can confirm travel details and availability for your date.'],
   ['Can we book Event Planning, Décor & Design, and Rentals separately or together?','Yes! Many clients love weaving all three together so the logistics and visual storytelling speak the same language, while others come to us specifically for décor styling, planning support or curated rentals. We will help you find the right fit.'],
   ['How far in advance should we reach out?','As soon as a celebration starts brewing! For weddings and multi-day cultural gatherings, reaching out several months to a year ahead gives us generous breathing room. For birthdays, showers and intimate parties, a few weeks to a few months often works wonderfully depending on our calendar.'],
-  ['Do you only plan South Asian or multicultural events?','While we have a deep, personal love for Indian, South Asian and multicultural celebrations—and understand the beauty of layered rituals—we wholeheartedly plan and style celebrations of every background, family structure and story.'],
+  ['Do you only plan South Asian or multicultural events?','While we have a deep, personal love for Indian, South Asian and multicultural celebrations, and understand the beauty of layered rituals, we wholeheartedly plan and style celebrations of every background, family structure and story.'],
   ['How do budget conversations and rental availability work?','We approach budgets with honesty, warmth and zero judgment. During our initial conversation, we listen to your priorities, share realistic guidance on where your investment makes the biggest impact, and confirm current rental piece availability before preparing a tailored proposal.']
 ],
 work: [
@@ -85,12 +85,12 @@ work: [
 workCats: [['all','All'],['weddings','Weddings'],['cultural','Cultural & Ritual'],['milestones','Milestones'],['social','Social'],['corporate','Corporate']],
 philosophy: [
   ['Room for Every Tradition','Whether your celebration follows centuries-old rituals, blends two backgrounds, or invents brand-new family customs, every piece of your story belongs.','seal-heart'],
-  ['Care for the Little Particulars','A handwritten welcome note, comfortable seating for elders, candlelight timed just as dusk settles—small thoughtful details create the deepest warmth.','envelope'],
+  ['Care for the Little Particulars','A handwritten welcome note, comfortable seating for elders, candlelight timed just as dusk settles. Small thoughtful details create the deepest warmth.','envelope'],
   ['Hospitality Over Hype','Trends come and go, but genuine warmth never dates. We design rooms that invite people to linger, talk and feel truly looked after.','bow'],
   ['Human, Calm & Collaborative','Planning a milestone should never feel like a second full-time job. We keep communication clear, honest and grounded from first hello to final dance.','seal-gold']
 ],
 fieldNotes: [
-  ['What I notice first in any celebration space','The lighting and the flow—how easily guests can find a warm corner to talk without shouting over centerpieces.'],
+  ['What I notice first in any celebration space','The lighting and the flow: how easily guests can find a warm corner to talk without shouting over centerpieces.'],
   ['A detail that never fails to delight','A slightly-too-large cake, fresh marigolds or garden herbs on the table, and a playlist that bridges three generations.'],
   ['My favorite quiet moment of an event','Ten minutes before doors open, when the candles are lit, the room is calm, and everything is ready to welcome the people you love.'],
   ['Creative inspiration','Illustrated storybooks, New England seasons, heirloom textiles and the unscripted laughter of family gatherings.']
@@ -98,15 +98,15 @@ fieldNotes: [
 articles: [
   {id:'weave', cat:'Multicultural Celebrations', kicker:'Editorial Guide', mins:5, img:'ring-hands', rail:'nook-dinner', cap:'Honoring layered traditions',
    title:'How to Weave Two Traditions Together Without Losing Either Story',
-   short:'Blending cultural rituals isn’t about splitting the room down the middle—it’s about creating breathing room, context and warmth so every guest feels invited in.',
+   short:'Blending cultural rituals isn’t about splitting the room down the middle. It’s about creating breathing room, context and warmth so every guest feels invited in.',
    sections:[['Start with the “Why” Behind Each Ritual','Before worrying about timelines or color palettes, sit down with both families and ask which rituals carry the deepest emotional resonance. Often, honoring three meaningful moments wholeheartedly feels far richer than squeezing in ten rushed ones.'],
      ['Give Guests Gentle Context','Half the joy of a multicultural gathering is watching guests experience a tradition for the first time. A small illustrated ceremony card or a warm word from a family member helps everyone understand what the rice, the marigolds or the blessing signifies.'],
-     ['Build Pacing That Protects Joy','Multi-part celebrations thrive on thoughtful transitions—a refreshing drink between ceremonies, comfortable seating for elders, and buffer minutes so nobody feels herded from one photo to the next.']]},
+     ['Build Pacing That Protects Joy','Multi-part celebrations thrive on thoughtful transitions: a refreshing drink between ceremonies, comfortable seating for elders, and buffer minutes so nobody feels herded from one photo to the next.']]},
   {id:'begin', cat:'Planning Tips', kicker:'Planning Note', mins:4, img:'planning', rail:'nook-garden', cap:'Event planning & flow',
    title:'Where to Begin When All You Have Is a Feeling (and a Guest List)',
    short:'You do not need a fifty-slide moodboard before calling a planner. Here is how to turn a fuzzy daydream into a grounded celebration plan.',
-   sections:[['Choose Three Words for the Room','Before picking linens or venues, pick three words describing how you want people to feel when they walk through the door—perhaps “unhurried, candlelit, and playful” or “vibrant, musical, and family-first.”'],
-     ['Anchor the Non-Negotiables First','Every celebration has two or three anchors—maybe it is a specific season, a beloved family dish, or making sure grandparents can easily navigate the venue. Everything else can flex around those anchors.']]},
+   sections:[['Choose Three Words for the Room','Before picking linens or venues, pick three words describing how you want people to feel when they walk through the door, perhaps “unhurried, candlelit, and playful” or “vibrant, musical, and family-first.”'],
+     ['Anchor the Non-Negotiables First','Every celebration has two or three anchors. Maybe it is a specific season, a beloved family dish, or making sure grandparents can easily navigate the venue. Everything else can flex around those anchors.']]},
   {id:'table', cat:'Décor & Design', kicker:'Design Dispatch', mins:4, img:'decor', rail:'hall', cap:'Décor & visual direction',
    title:'The Art of the Un-Fussy Tablescape That Still Feels Magical',
    short:'Why low floral arrangements, varied candlelight heights and tactile napkins do more for atmosphere than towering centerpieces ever could.',
@@ -115,7 +115,7 @@ articles: [
   {id:'home', cat:'Event Guides', kicker:'Host Handbook', mins:6, img:'rentals', rail:'rentals', cap:'Curated rental details',
    title:'Small Space, Big Heart: Hosting Intimate Ceremonies at Home',
    short:'Living rooms, backyards and family porches hold unmatched intimacy. A few clever spatial shifts make home gatherings effortless.',
-   sections:[['Create One Clear Focal Anchor','In a home setting, you do not need to decorate every corner. Focus visual warmth on one threshold, mantle or garden arch so the eye—and the camera—has a natural place to rest.'],
+   sections:[['Create One Clear Focal Anchor','In a home setting, you do not need to decorate every corner. Focus visual warmth on one threshold, mantle or garden arch so the eye (and the camera) has a natural place to rest.'],
      ['Borrow & Rent Thoughtfully','Using curated rental pieces for seating, serving pedestals or candleholders saves hosts from buying single-use items while elevating the room instantly.']]}
 ],
 nookCats: ['All','Planning Tips','Décor & Design','Multicultural Celebrations','Event Guides'],
@@ -125,7 +125,7 @@ checklist: [
   ['Chapter 3: The Lovely Details',['Curate your color palette, textures and ceremonial focal points','Plan guest hospitality touches (welcome notes, ritual context cards, dietary care)','Hand off the master timeline so you can be fully present on celebration day']]
 ],
 dialogs: {
-  privacy: {title:'Privacy & inquiry disclosure', html:'<p>When you send an inquiry, we use the details you share (name, contact details and celebration notes) only to reply to you and plan your celebration.</p><p>We do not sell or rent your information. We only share details with vendors when you ask us to, as part of planning your event.</p><p>You can ask us to update or delete your inquiry at any time by emailing hello@letspartytogether.com.</p><p>Inquiries are stored securely and delivered by email to the studio inbox, and you receive a confirmation email. An unsent draft of the form is kept only in your own browser.</p>'},
-  imagery: {title:'Content & imagery note', html:'<p>Photography on this site is used to illustrate the kinds of celebrations LPT designs. Portfolio entries are illustrative design concepts while the studio’s confirmed client gallery is curated.</p><p>Client stories and testimonials will be published only with the host’s explicit permission.</p><p>Illustrated stickers and decorative elements are part of the LPT site design.</p>'}
+  privacy: {title:'Privacy & inquiry disclosure', html:'<p>When you send an inquiry, we use the details you share (name, contact details and celebration notes) only to reply to you and plan your celebration.</p><p>We do not sell or rent your information. We only share details with vendors when you ask us to, as part of planning your event.</p><p>You can ask us to update or delete your inquiry at any time by emailing letspartytogether1@gmail.com.</p><p>Inquiries are stored securely and delivered by email to the studio inbox, and you receive a confirmation email. An unsent draft of the form is kept only in your own browser.</p>'},
+  imagery: {title:'Content & imagery note', html:'<p>Photography on this site shows the kinds of celebrations LPT designs.</p><p>Client stories and testimonials will be published only with the host’s explicit permission.</p><p>Illustrated stickers and decorative elements are part of the LPT site design.</p>'}
 }
 };

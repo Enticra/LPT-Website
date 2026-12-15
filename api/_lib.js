@@ -1,5 +1,5 @@
 // Shared helpers for the inquiry API (files starting with _ are not deployed as routes).
-export const STUDIO_NAME = "LPT — Let's Party Together";
+export const STUDIO_NAME = "LPT | Let's Party Together";
 
 export const CELEBRATIONS = {
   weddings: 'Weddings', cultural: 'Cultural & Ritual Gatherings', birthdays: 'Birthdays & Milestones',
@@ -33,11 +33,11 @@ export function validate(b) {
 
 export function inquiryEmail(d, id) {
   const occasion = CELEBRATIONS[d.type];
-  const when = d.date ? d.date + (d.tentative ? ' (tentative)' : '') : (d.tentative ? 'Still exploring' : '—');
+  const when = d.date ? d.date + (d.tentative ? ' (tentative)' : '') : (d.tentative ? 'Still exploring' : 'Not given');
   const rows = [
-    ['Name', d.name], ['Email', d.email], ['Phone', d.phone || '—'], ['Celebration', occasion], ['Event date', when],
-    ['Location', d.location || '—'], ['Guests', d.guests || '—'], ['Budget', d.budget || 'Prefer to discuss'],
-    ['Services', d.services.join(', ') || '—'], ['Found us via', d.source || '—'], ['Inquiry #', String(id)]
+    ['Name', d.name], ['Email', d.email], ['Phone', d.phone || 'Not given'], ['Celebration', occasion], ['Event date', when],
+    ['Location', d.location || 'Not given'], ['Guests', d.guests || 'Not given'], ['Budget', d.budget || 'Prefer to discuss'],
+    ['Services', d.services.join(', ') || 'Not given'], ['Found us via', d.source || 'Not given'], ['Inquiry #', String(id)]
   ];
   const text = `New celebration inquiry\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nTheir celebration:\n${d.message}\n\nReply to this email to answer ${d.name} directly.`;
   const html = `<div style="font-family:Georgia,serif;max-width:620px;margin:auto;color:#2a1b17">
@@ -53,7 +53,7 @@ export function inquiryEmail(d, id) {
       <p style="font-size:15px;line-height:1.6;white-space:pre-wrap;margin:8px 0 18px">${esc(d.message)}</p>
       <a href="mailto:${esc(d.email)}" style="display:inline-block;background:#e8336d;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700">Reply to ${esc(d.name.split(' ')[0])}</a>
     </div></div>`;
-  return { subject: `New inquiry: ${occasion} — ${d.name}`, text, html };
+  return { subject: `New inquiry: ${occasion} from ${d.name}`, text, html };
 }
 
 export function autoReplyEmail(d) {

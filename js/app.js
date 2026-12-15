@@ -17,6 +17,19 @@ const formStarted = Date.now();
 
 if (HAS_G) { gsap.registerPlugin(ScrollTrigger); if (window.SplitText) gsap.registerPlugin(SplitText); }
 
+// Torn paper edges are CSS masks, which also clip box-shadows. Wrap each torn section so a
+// separate blurred strip with the same torn outline can sit underneath it as a drop shadow.
+$$('.tear-b, .tear-b2, .tear-t').forEach(el => {
+  const top = el.classList.contains('tear-t');
+  const w = document.createElement('div');
+  w.className = 'tear-wrap ' + (top ? 'tw-t' : 'tw-b');
+  w.style.zIndex = getComputedStyle(el).zIndex;
+  const sh = document.createElement('i');
+  sh.className = 'tear-sh' + (top ? ' t' : el.classList.contains('tear-b2') ? ' b2' : '');
+  sh.setAttribute('aria-hidden', 'true');
+  el.before(w); w.append(sh, el);
+});
+
 /* ---------------- render ---------------- */
 const img = (n, alt, w = 1400, h = 933, lazy = true) => `<img src="img/${n}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy"' : ''}>`;
 const CHECK = '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 10.2l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -29,7 +42,7 @@ const wcard = (w, full) => `
   <${full ? 'button type="button"' : `a href="#our-work"`} class="wcard${full ? ' wfull' : ''}" data-story="${w.id}" data-cat="${w.cat}">
     <div class="ph">${img(w.img, '')}${full ? `<span class="lbl">${esc(w.label)}</span>` : ''}</div>
     <h3>${esc(w.title)}</h3>
-    ${full ? `<div class="wbody"><p class="slot">Illustrative concept slot • Replace with LPT project</p><p>${esc(w.short)}</p><span class="rd">Inspect design story</span></div>` : ''}
+    ${full ? `<div class="wbody"><p>${esc(w.short)}</p><span class="rd">Inspect design story</span></div>` : ''}
     <span class="go" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
   </${full ? 'button' : 'a'}>`;
 $('.work-cards').innerHTML = D.work.slice(0, 3).map(w => wcard(w, false)).join('');
@@ -47,9 +60,8 @@ $('[data-plates]').innerHTML = D.celebrations.map((c, i) => `
   <article class="plate" id="plate-${c.id}">
     <div class="plate-pic">
       <img class="sticker pst" data-float src="img/${STICKERS[i % STICKERS.length]}.webp" alt="" width="110" height="110" loading="lazy">
-      <span class="num">Plate ${String(i + 1).padStart(2, '0')}</span>
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
       <div class="ph" data-clip>${img(c.img, c.alt)}</div>
-      <p class="cap">Editorial inspiration • ${esc(c.name)}</p>
     </div>
     <div>
       <h2 data-split>${esc(c.name)}</h2>
@@ -63,9 +75,9 @@ $('[data-approach]').innerHTML = D.approach.map(([n, h, p]) => `<div class="acar
 
 $('[data-svcs]').innerHTML = D.services.map(s => `
   <article class="svc" id="svc-${s.id}">
-    <div class="svc-pic"><img class="sticker" data-float src="img/${s.sticker}.webp" alt="" width="120" height="120" loading="lazy"><div class="ph" data-clip>${img(s.img, '')}</div><p class="cap">Editorial inspiration • ${esc(s.cap)}</p></div>
+    <div class="svc-pic"><img class="sticker" data-float src="img/${s.sticker}.webp" alt="" width="120" height="120" loading="lazy"><div class="ph" data-clip>${img(s.img, '')}</div></div>
     <div>
-      <p class="tag" data-reveal>${s.n} — ${esc(s.name)}</p>
+      <p class="tag" data-reveal>${s.n} · ${esc(s.name)}</p>
       <h2 data-split>${esc(s.h)}</h2>
       <p data-reveal>${esc(s.body)}</p>
       <ul class="incl" data-batch>${s.incl.map(t => `<li>${CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>
@@ -346,8 +358,8 @@ dlg.addEventListener('close', () => lenis?.start());
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 function openStory(id) {
   const w = D.work.find(x => x.id === id); if (!w) return;
-  openDialog(w.title, `<p class="cat">${esc(w.label)} • Celebration story</p><div class="ph">${img(w.img, '', 1400, 933, false)}</div><p class="ph-note">Illustrative concept slot • Replace with LPT project</p>
-    <p class="loc">New England (illustrative setting)</p><p>${esc(w.story)}</p>
+  openDialog(w.title, `<p class="cat">${esc(w.label)} • Celebration story</p><div class="ph">${img(w.img, '', 1400, 933, false)}</div>
+    <p>${esc(w.story)}</p>
     <div class="insp"><h3>Design Inspiration</h3><p>${esc(w.insp)}</p></div>
     <h3>Thoughtful Details</h3><ul class="ticks">${w.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
     <div class="dlg-foot"><button type="button" class="btn btn-line" data-close>\u2190 Back to portfolio</button><a class="btn btn-pink" href="#lets-talk" data-prefill="${w.cat === 'social' ? 'showers' : w.cat === 'milestones' ? 'birthdays' : w.cat}">Dream up something similar ${ARROW}</a></div>`);
@@ -355,7 +367,7 @@ function openStory(id) {
 function openArticle(id) {
   const a = D.articles.find(x => x.id === id); if (!a) return;
   openDialog(a.title, `<p class="cat">Resource Nook • ${esc(a.cat)}</p><p class="loc">${esc(a.kicker)} • ${a.mins} min read</p><p class="deck">${esc(a.short)}</p>
-    <div class="ph">${img(a.img, '', 1400, 933, false)}</div><p class="ph-note">Editorial inspiration • ${esc(a.cap)}</p>
+    <div class="ph">${img(a.img, '', 1400, 933, false)}</div>
     ${a.sections.map(([h, p]) => `<h3>${esc(h)}</h3><p>${esc(p)}</p>`).join('')}
     <div class="dlg-foot"><button type="button" class="btn btn-line" data-close>\u2190 Back to Resource Nook</button><a class="btn btn-pink" href="#lets-talk">Ask Maddie a planning question ${ARROW}</a></div>`);
 }
@@ -372,7 +384,7 @@ dlgBody.addEventListener('change', e => {
 });
 dlgBody.addEventListener('click', async e => {
   if (e.target.closest('[data-copy-cl]')) {
-    const txt = 'LPT — Celebration Kickoff Checklist\n\n' + D.checklist.map(([h, items], ci) => h + '\n' + items.map((t, i) => `[${$(`[data-ck="${ci}-${i}"]`, dlgBody)?.checked ? 'x' : ' '}] ${t}`).join('\n')).join('\n\n');
+    const txt = 'LPT · Celebration Kickoff Checklist\n\n' + D.checklist.map(([h, items], ci) => h + '\n' + items.map((t, i) => `[${$(`[data-ck="${ci}-${i}"]`, dlgBody)?.checked ? 'x' : ' '}] ${t}`).join('\n')).join('\n\n');
     const msg = $('[data-cl-msg]', dlgBody);
     try { await navigator.clipboard.writeText(txt); msg.textContent = 'Copied to your clipboard.'; } catch { msg.textContent = 'Copy was blocked here; select the list instead.'; }
   }
@@ -420,7 +432,7 @@ const DKEY = 'lpt-inquiry-draft-v1';
 const t = new Date(); $('#f-date').min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 const rules = {
   name: v => v.trim().length >= 2 || 'Please share your name so we know who to greet.',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || (v.trim() ? 'That email looks incomplete — could you check it?' : 'We need an email address to reply to you.'),
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || (v.trim() ? 'That email looks incomplete. Could you check it?' : 'We need an email address to reply to you.'),
   phone: v => !v.trim() || /^[+()\-.\s\d]{7,20}$/.test(v.trim()) || 'Please use digits, spaces or dashes only.',
   type: v => !!v || 'Choose the occasion closest to yours, or “Something else”.',
   message: v => v.trim().length >= 10 || 'A sentence or two about your celebration helps us prepare.'
@@ -492,7 +504,7 @@ form.addEventListener('submit', async e => {
         }
         first?.focus();
       }
-      saved.textContent = body.error || (body.errors ? 'Please check the highlighted fields.' : 'We could not send that just now. Your draft is safe; please try again or email hello@letspartytogether.com.');
+      saved.textContent = body.error || (body.errors ? 'Please check the highlighted fields.' : 'We could not send that just now. Your draft is safe; please try again or email letspartytogether1@gmail.com.');
       return;
     }
   }
@@ -510,7 +522,7 @@ function showSuccess(d, delivered) {
   card.insertAdjacentHTML('beforeend', `<div class="success">
     <img src="img/seal-heart.webp" alt="" width="110" height="110">
     <h2>${delivered ? 'Thank you, ' + esc(d.name.split(' ')[0]) + '. Your story is on its way.' : 'Thank you, ' + esc(d.name.split(' ')[0]) + '. Your inquiry is ready.'}</h2>
-    <p>${delivered ? 'Maddie reads every inquiry personally and will reach out to schedule a relaxed discovery chat.' : 'This preview isn’t connected to the studio inbox yet, so nothing has been sent. Copy your details below and email them to hello@letspartytogether.com.'}</p>
+    <p>${delivered ? 'Maddie reads every inquiry personally and will reach out to schedule a relaxed discovery chat.' : 'This preview isn’t connected to the studio inbox yet, so nothing has been sent. Copy your details below and email them to letspartytogether1@gmail.com.'}</p>
     <dl class="summary">${rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
     <div class="btns">${delivered ? '' : '<button type="button" class="btn btn-green" data-copy>Copy my inquiry</button>'}<button type="button" class="btn btn-green" data-again>Send another inquiry</button><a class="btn btn-line" href="#home">Back to home</a></div>
     <p class="saved" aria-live="polite" data-copied></p></div>`);
