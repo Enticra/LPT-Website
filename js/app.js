@@ -42,7 +42,7 @@ const wcard = (w, full) => `
   <${full ? 'button type="button"' : `a href="#our-work"`} class="wcard${full ? ' wfull' : ''}" data-story="${w.id}" data-cat="${w.cat}">
     <div class="ph">${img(w.img, '')}${full ? `<span class="lbl">${esc(w.label)}</span>` : ''}</div>
     <h3>${esc(w.title)}</h3>
-    ${full ? `<div class="wbody"><p>${esc(w.short)}</p><span class="rd">Inspect design story</span></div>` : ''}
+    ${full ? `<div class="wbody"><p>${esc(w.short)}</p></div>` : ''}
     <span class="go" aria-hidden="true"><svg><use href="#i-chev"/></svg></span>
   </${full ? 'button' : 'a'}>`;
 $('.work-cards').innerHTML = D.work.slice(0, 3).map(w => wcard(w, false)).join('');

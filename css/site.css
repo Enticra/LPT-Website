@@ -241,7 +241,7 @@ p{margin:0}
 @media(max-width:900px){.work-cards{grid-template-columns:1fr;max-width:460px;margin-inline:auto}.wcard:nth-child(2){margin-top:0}}
 
 /* ---------- HOME: resource nook ---------- */
-.lace{height:44px;background:url(../img/lace.webp) center/auto 100% repeat-x;position:relative;z-index:3;margin-bottom:-22px}
+.lace{height:44px;background:url(../img/lace-v2.webp) center/auto 100% repeat-x;position:relative;z-index:3;margin-bottom:-22px}
 .nook{padding:120px 0 150px;overflow:hidden}
 .nook-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:start;padding-left:var(--gut)}
 .nook-title{position:relative;padding-top:40px}
@@ -605,8 +605,8 @@ dialog::backdrop{background:rgba(34,27,26,.6);backdrop-filter:blur(3px)}
 .gallery-w .wcard{margin-top:0!important;text-align:left;background:#8a5a3b;padding:0;font:inherit;width:100%}
 .wfull .ph{aspect-ratio:4/3;border-radius:4px 4px 0 0}
 .wfull h3{position:static;background:#fffdf7;color:var(--ink);padding:20px 22px 6px;text-align:left;border-radius:0;font-size:23px}
-.wbody{background:#fffdf7;color:var(--ink);padding:0 22px 26px;border-radius:0 0 4px 4px}
-.wbody p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.wbody{background:#fffdf7;color:var(--ink);padding:8px 22px 26px;border-radius:0 0 4px 4px}
+.wbody p{font-size:14.5px;color:var(--ink-2);margin:0}
 .wbody .slot{font:600 10.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--pink-2);margin-top:0}
 .wbody .rd{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #eadfcc;font:700 13px var(--sans);color:var(--brown)}
 .wfull .lbl{position:absolute;left:12px;top:12px;background:var(--pink);color:#fff;font:600 12px var(--sans);padding:6px 12px;border-radius:999px}
